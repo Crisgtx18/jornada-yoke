@@ -5,6 +5,7 @@ function Form({ onBack, onContinue, formData, dream }) {
   const [name, setName] = useState(formData.name || "");
   const [age, setAge] = useState(formData.age || "");
   const [contributionTime, setContributionTime] = useState(formData.contributionTime || "");
+  const [monthlySalary, setMonthlySalary] = useState(formData.monthlySalary || "");
   const [desiredAmount, setDesiredAmount] = useState(formData.desiredAmount || "");
   const [errors, setErrors] = useState({});
 
@@ -13,6 +14,7 @@ function Form({ onBack, onContinue, formData, dream }) {
     const trimmedName = name.trim();
     const ageNum = Number(age);
     const contributionNum = Number(contributionTime);
+    const salaryNum = Number(monthlySalary);
     const amountNum = Number(desiredAmount);
 
     if (!trimmedName) nextErrors.name = "Informe seu nome.";
@@ -27,6 +29,12 @@ function Form({ onBack, onContinue, formData, dream }) {
       nextErrors.contributionTime = "Digite um valor entre 0 e 80 anos.";
     else if (age !== "" && contributionNum > ageNum)
       nextErrors.contributionTime = "Não pode ser maior que a sua idade.";
+
+    if (monthlySalary === "") nextErrors.monthlySalary = "Informe seu salário mensal atual.";
+    else if (!Number.isFinite(salaryNum) || salaryNum < 100)
+      nextErrors.monthlySalary = "Digite um salário válido (mínimo R$ 100).";
+    else if (salaryNum > 10000000)
+      nextErrors.monthlySalary = "Digite um valor de até R$ 10.000.000.";
 
     if (desiredAmount === "") nextErrors.desiredAmount = "Informe o valor mensal desejado.";
     else if (!Number.isFinite(amountNum) || amountNum < 100)
@@ -47,6 +55,7 @@ function Form({ onBack, onContinue, formData, dream }) {
       name: name.trim(),
       age,
       contributionTime,
+      monthlySalary,
       desiredAmount,
     });
   }
@@ -63,6 +72,7 @@ function Form({ onBack, onContinue, formData, dream }) {
     if (field === "name") setName(value);
     if (field === "age") setAge(value);
     if (field === "contributionTime") setContributionTime(value);
+    if (field === "monthlySalary") setMonthlySalary(value);
     if (field === "desiredAmount") setDesiredAmount(value);
   }
 
@@ -145,6 +155,26 @@ function Form({ onBack, onContinue, formData, dream }) {
               />
               {errors.contributionTime && <p className="field-error">{errors.contributionTime}</p>}
             </div>
+          </div>
+
+          <div className="field">
+            <label htmlFor="monthlySalary">Qual é o seu salário mensal atual?</label>
+            <p className="field-hint">Isso ajuda a comparar o aporte sugerido com a sua renda.</p>
+            <div className={`input-prefix-wrap ${errors.monthlySalary ? "has-error" : ""}`}>
+              <span className="input-prefix">R$</span>
+              <input
+                id="monthlySalary"
+                className="input"
+                type="number"
+                placeholder="3.000"
+                value={monthlySalary}
+                onChange={(e) => setField("monthlySalary", e.target.value)}
+                min="100"
+                step="100"
+                inputMode="numeric"
+              />
+            </div>
+            {errors.monthlySalary && <p className="field-error">{errors.monthlySalary}</p>}
           </div>
 
           <div className="field">

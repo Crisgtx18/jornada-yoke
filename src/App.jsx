@@ -13,6 +13,7 @@ const initialFormData = {
   name: "",
   age: "",
   contributionTime: "",
+  monthlySalary: "",
   desiredAmount: "",
 };
 
@@ -40,6 +41,7 @@ function App() {
           name: saved.name || "",
           age: saved.age || "",
           contributionTime: saved.contributionTime || "",
+          monthlySalary: saved.monthlySalary || "",
           desiredAmount: saved.desiredAmount || "",
         }
       : {}),

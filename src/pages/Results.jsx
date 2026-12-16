@@ -21,7 +21,7 @@ function getMonthMatrix(year, month) {
 }
 
 function Results({ data, onBack, onContinue }) {
-  const { dream, name, age, contributionTime, desiredAmount, option, riskProfile } = data;
+  const { dream, name, age, contributionTime, monthlySalary, desiredAmount, option, riskProfile } = data;
   const projection = calculatePlan({ age, contributionTime, desiredAmount, option, riskProfile });
 
   const today = new Date();
@@ -35,6 +35,8 @@ function Results({ data, onBack, onContinue }) {
       ? Math.min((projection.totalContributed / projection.targetCapital) * 100, 100)
       : 0;
   const returnRatio = Math.max(100 - contributionRatio, 0);
+  const salaryNumber = Number(monthlySalary) || 0;
+  const salaryPercent = salaryNumber > 0 ? (projection.suggestedMonthlyContribution / salaryNumber) * 100 : 0;
 
   const { cells, daysInMonth } = getMonthMatrix(calendarYear, calendarMonth);
   const safePayDay = Math.min(Math.max(Number(payDay) || 1, 1), daysInMonth);
@@ -97,19 +99,26 @@ function Results({ data, onBack, onContinue }) {
           <p className="results-highlight-note">
             Por {projection.targetYears} {projection.targetYears === 1 ? "ano" : "anos"} ({option.toLowerCase()}), até os{" "}
             <strong>{projection.targetAge} anos</strong>.
+            {salaryNumber > 0 && (
+              <>
+                {" "}Isso equivale a <strong>{salaryPercent.toFixed(1)}%</strong> do seu salário atual.
+              </>
+            )}
           </p>
         </div>
 
         <div className="results-stats">
           <div className="stat-card">
+            <p className="stat-label">Salário mensal atual</p>
+            <p className="stat-value">{salaryNumber > 0 ? formatCurrency(salaryNumber) : "—"}</p>
+            <p className="stat-hint">
+              {salaryNumber > 0 ? `${salaryPercent.toFixed(1)}% do salário para o aporte` : "Informe no formulário"}
+            </p>
+          </div>
+          <div className="stat-card">
             <p className="stat-label">Patrimônio estimado</p>
             <p className="stat-value">{formatCurrency(projection.targetCapital)}</p>
             <p className="stat-hint">Para sustentar sua renda mensal</p>
-          </div>
-          <div className="stat-card">
-            <p className="stat-label">Total aportado</p>
-            <p className="stat-value">{formatCurrency(projection.totalContributed)}</p>
-            <p className="stat-hint">Ao longo do período</p>
           </div>
           <div className="stat-card">
             <p className="stat-label">Rendimento estimado</p>
@@ -280,6 +289,10 @@ function Results({ data, onBack, onContinue }) {
           <div className="summary-row">
             <span>Idade / contribuição</span>
             <strong>{age} anos · {contributionTime} {Number(contributionTime) === 1 ? "ano" : "anos"}</strong>
+          </div>
+          <div className="summary-row">
+            <span>Salário mensal atual</span>
+            <strong>{salaryNumber > 0 ? formatCurrency(salaryNumber) : "—"}</strong>
           </div>
           <div className="summary-row">
             <span>Renda desejada</span>
