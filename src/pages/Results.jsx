@@ -92,6 +92,59 @@ function Results({ data, onBack, onContinue }) {
           </div>
         </div>
 
+        <div className="results-monthly">
+          <h2 className="results-summary-title">Médias mensais</h2>
+          <div className="monthly-grid">
+            <div className="monthly-card">
+              <p className="monthly-label">Aporte médio / mês</p>
+              <p className="monthly-value">{formatCurrency(projection.monthlyAverages.contribution)}</p>
+            </div>
+            <div className="monthly-card">
+              <p className="monthly-label">Rendimento médio / mês</p>
+              <p className="monthly-value monthly-value-positive">{formatCurrency(projection.monthlyAverages.return)}</p>
+            </div>
+            <div className="monthly-card">
+              <p className="monthly-label">Renda desejada / mês</p>
+              <p className="monthly-value">{formatCurrency(desiredAmount)}</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="results-schedule">
+          <div className="results-schedule-header">
+            <div>
+              <h2 className="results-summary-title">Calendário de projeção</h2>
+              <p className="results-schedule-subtitle">Evolução estimada ano a ano do seu plano.</p>
+            </div>
+          </div>
+          <div className="schedule-table-wrap">
+            <table className="schedule-table">
+              <thead>
+                <tr>
+                  <th>Ano</th>
+                  <th>Idade</th>
+                  <th>Aporte/mês</th>
+                  <th>Acumulado</th>
+                  <th>Rendimento</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                {projection.yearlyProjection.map((row) => (
+                  <tr key={row.year}>
+                    <td>{row.label}</td>
+                    <td>{row.age}</td>
+                    <td>{formatCurrency(row.monthlyAverageContribution)}</td>
+                    <td>{formatCurrency(row.contributed)}</td>
+                    <td className="schedule-positive">{formatCurrency(row.returns)}</td>
+                    <td className="schedule-total">{formatCurrency(row.total)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
         <div className="results-summary">
           <h2 className="results-summary-title">Resumo do seu plano</h2>
           <div className="summary-row">

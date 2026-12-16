@@ -39,6 +39,40 @@ export function calculatePlan({ age, contributionTime, desiredAmount, option, ri
   const totalContributed = adjustedContribution * months;
   const estimatedReturn = Math.max(targetCapital - totalContributed, 0);
 
+  // Year-by-year projection (calendar/schedule)
+  const yearlyProjection = [];
+  let balance = 0;
+  let contributedSoFar = 0;
+
+  for (let year = 1; year <= targetYears; year++) {
+    let yearlyReturn = 0;
+    for (let month = 1; month <= 12; month++) {
+      const interest = balance * monthlyRate;
+      yearlyReturn += interest;
+      balance += interest + adjustedContribution;
+      contributedSoFar += adjustedContribution;
+    }
+
+    yearlyProjection.push({
+      year,
+      label: `Ano ${year}`,
+      age: currentAge + year,
+      contributed: contributedSoFar,
+      yearlyContribution: adjustedContribution * 12,
+      returns: balance - contributedSoFar,
+      yearlyReturn,
+      total: balance,
+      monthlyAverageContribution: adjustedContribution,
+      monthlyAverageReturn: yearlyReturn / 12,
+    });
+  }
+
+  const monthlyAverages = {
+    contribution: adjustedContribution,
+    return: months > 0 ? estimatedReturn / months : 0,
+    totalGrowth: months > 0 ? (targetCapital - (yearlyProjection[0]?.total || 0)) / Math.max(months - 12, 1) : 0,
+  };
+
   return {
     targetYears,
     targetAge,
@@ -48,6 +82,8 @@ export function calculatePlan({ age, contributionTime, desiredAmount, option, ri
     estimatedReturn,
     monthlyRate,
     profileLabel: config.label,
+    yearlyProjection,
+    monthlyAverages,
   };
 }
 
@@ -58,5 +94,15 @@ export function formatCurrency(value) {
   return number.toLocaleString("pt-BR", {
     style: "currency",
     currency: "BRL",
+  });
+}
+
+export function formatCompactCurrency(value) {
+  const number = Number(value);
+  if (Number.isNaN(number)) return "R$ 0";
+  return number.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+    maximumFractionDigits: 0,
   });
 }
