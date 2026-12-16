@@ -19,3 +19,21 @@ body {
 button {
   font-family: inherit;
 }
+
+.error-message {
+  color: #c0392b;
+  background: #fdecea;
+  border: 1px solid #f5c6cb;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 13px;
+  margin-top: 14px;
+  text-align: left;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #102e2c;
+  outline-offset: 2px;
+}

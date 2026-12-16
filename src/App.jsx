@@ -1,8 +1,8 @@
 
 import { useState } from "react";
 
-import Bienvenida from "./pages/Bienvenida";
-import Formulario from "./pages/Formulario";
+import Welcome from "./pages/Welcome";
+import Form from "./pages/Form";
 import Selection from "./pages/Selection";
 import ImagePage from "./pages/ImagePage";
 import Results from "./pages/Results";
@@ -56,7 +56,7 @@ function App() {
   return (
     <>
       {currentPage === "welcome" && (
-        <Bienvenida
+        <Welcome
           onContinue={(dream) => {
             setSelectedDream(dream);
             setCurrentPage("form");
@@ -65,7 +65,7 @@ function App() {
       )}
 
       {currentPage === "form" && (
-        <Formulario
+        <Form
           onBack={() => setCurrentPage("welcome")}
           onContinue={handleFormContinue}
           formData={formData}

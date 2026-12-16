@@ -1,18 +1,9 @@
-
+import { calculatePlan, formatCurrency } from "../utils/calculations";
 import "./Results.css";
 
 function Results({ data, onBack, onContinue }) {
   const { dream, age, contributionTime, desiredAmount, option } = data;
-
-  function formatCurrency(value) {
-    const number = Number(value);
-    if (Number.isNaN(number)) return "R$ 0,00";
-
-    return number.toLocaleString("pt-BR", {
-      style: "currency",
-      currency: "BRL",
-    });
-  }
+  const projection = calculatePlan(data);
 
   return (
     <main className="results-container">
@@ -31,15 +22,26 @@ function Results({ data, onBack, onContinue }) {
 
         <div className="step-info">
           <span>Etapa 3 de 3</span>
-          <div className="progress-bar">
+          <div className="progress-bar" role="progressbar" aria-valuenow={100} aria-valuemin={0} aria-valuemax={100}>
             <div className="progress-fill results-progress"></div>
           </div>
         </div>
 
         <h1>Confira seu planejamento!</h1>
         <p className="results-description">
-          Veja os dados que você informou para planejar seu futuro.
+          Com base nos seus dados, preparamos uma projeção para você alcançar seu objetivo aos{" "}
+          <strong>{projection.targetAge} anos</strong>.
         </p>
+
+        <div className="summary-card highlight">
+          <p>Aporte mensal sugerido ({option})</p>
+          <strong>{formatCurrency(projection.suggestedMonthlyContribution)} / mês</strong>
+        </div>
+
+        <div className="summary-card highlight">
+          <p>Patrimônio estimado para gerar {formatCurrency(desiredAmount)}/mês</p>
+          <strong>{formatCurrency(projection.targetCapital)}</strong>
+        </div>
 
         <div className="summary-card">
           <p>Sonho escolhido</p>
@@ -47,23 +49,10 @@ function Results({ data, onBack, onContinue }) {
         </div>
 
         <div className="summary-card">
-          <p>Sua idade atual</p>
-          <strong>{age} anos</strong>
-        </div>
-
-        <div className="summary-card">
-          <p>Tempo de contribuição</p>
-          <strong>{contributionTime} anos</strong>
-        </div>
-
-        <div className="summary-card">
-          <p>Valor mensal desejado</p>
-          <strong>{formatCurrency(desiredAmount)}</strong>
-        </div>
-
-        <div className="summary-card">
-          <p>Prazo do seu objetivo</p>
-          <strong>{option}</strong>
+          <p>Idade atual e tempo de contribuição</p>
+          <strong>
+            {age} anos · {contributionTime} {Number(contributionTime) === 1 ? "ano" : "anos"} de contribuição
+          </strong>
         </div>
 
         <button

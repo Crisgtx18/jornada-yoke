@@ -1,8 +1,8 @@
 
 import { useState } from "react";
-import "./Formulario.css";
+import "./Form.css";
 
-function Formulario({ onBack, onContinue, formData }) {
+function Form({ onBack, onContinue, formData }) {
   const [age, setAge] = useState(formData.age || "");
   const [contributionTime, setContributionTime] = useState(
     formData.contributionTime || ""
@@ -137,4 +137,4 @@ function Formulario({ onBack, onContinue, formData }) {
   );
 }
 
-export default Formulario;
+export default Form;

@@ -72,3 +72,13 @@
 .results-continue:hover {
   background: #0d9885;
 }
+
+.summary-card.highlight {
+  background: #effbf8;
+  border: 1.5px solid #10b49c;
+}
+
+.summary-card.highlight strong {
+  color: #0d9885;
+  font-size: 18px;
+}
