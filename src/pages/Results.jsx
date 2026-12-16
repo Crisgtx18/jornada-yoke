@@ -1,9 +1,33 @@
+import { useState } from "react";
 import { calculatePlan, formatCurrency } from "../utils/calculations";
 import "./Results.css";
+
+const WEEK_DAYS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+const MONTH_NAMES = [
+  "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+  "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro",
+];
+
+function getMonthMatrix(year, month) {
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const cells = [];
+
+  for (let i = 0; i < firstDay; i++) cells.push(null);
+  for (let day = 1; day <= daysInMonth; day++) cells.push(day);
+  while (cells.length % 7 !== 0) cells.push(null);
+
+  return { cells, daysInMonth };
+}
 
 function Results({ data, onBack, onContinue }) {
   const { dream, name, age, contributionTime, desiredAmount, option, riskProfile } = data;
   const projection = calculatePlan({ age, contributionTime, desiredAmount, option, riskProfile });
+
+  const today = new Date();
+  const [calendarMonth, setCalendarMonth] = useState(today.getMonth());
+  const [calendarYear, setCalendarYear] = useState(today.getFullYear());
+  const [payDay, setPayDay] = useState(5);
 
   const firstName = name ? name.trim().split(/\s+/)[0] : "";
   const contributionRatio =
@@ -11,6 +35,27 @@ function Results({ data, onBack, onContinue }) {
       ? Math.min((projection.totalContributed / projection.targetCapital) * 100, 100)
       : 0;
   const returnRatio = Math.max(100 - contributionRatio, 0);
+
+  const { cells, daysInMonth } = getMonthMatrix(calendarYear, calendarMonth);
+  const safePayDay = Math.min(Math.max(Number(payDay) || 1, 1), daysInMonth);
+
+  function changeMonth(delta) {
+    const next = new Date(calendarYear, calendarMonth + delta, 1);
+    setCalendarMonth(next.getMonth());
+    setCalendarYear(next.getFullYear());
+  }
+
+  const upcomingMonths = Array.from({ length: 6 }, (_, i) => {
+    const d = new Date(calendarYear, calendarMonth + i, 1);
+    return {
+      key: `${d.getFullYear()}-${d.getMonth()}`,
+      label: `${MONTH_NAMES[d.getMonth()]} ${d.getFullYear()}`,
+      short: MONTH_NAMES[d.getMonth()].slice(0, 3),
+      day: Math.min(safePayDay, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate()),
+      month: d.getMonth(),
+      year: d.getFullYear(),
+    };
+  });
 
   return (
     <main className="page-shell">
@@ -110,10 +155,91 @@ function Results({ data, onBack, onContinue }) {
           </div>
         </div>
 
+        <div className="results-planner">
+          <div className="planner-header">
+            <div>
+              <h2 className="results-summary-title">Planner mensal</h2>
+              <p className="results-schedule-subtitle">Escolha o dia do seu aporte e acompanhe seu calendário mensal.</p>
+            </div>
+            <div className="planner-payday">
+              <label htmlFor="payDay">Dia do aporte</label>
+              <input
+                id="payDay"
+                className="planner-payday-input"
+                type="number"
+                min="1"
+                max={daysInMonth}
+                value={payDay}
+                onChange={(e) => setPayDay(e.target.value)}
+              />
+            </div>
+          </div>
+
+          <div className="calendar-card">
+            <div className="calendar-nav">
+              <button type="button" className="calendar-nav-btn" onClick={() => changeMonth(-1)} aria-label="Mês anterior">‹</button>
+              <div className="calendar-month-label">
+                <strong>{MONTH_NAMES[calendarMonth]}</strong>
+                <span>{calendarYear}</span>
+              </div>
+              <button type="button" className="calendar-nav-btn" onClick={() => changeMonth(1)} aria-label="Próximo mês">›</button>
+            </div>
+
+            <div className="calendar-weekdays">
+              {WEEK_DAYS.map((day) => (
+                <span key={day} className="calendar-weekday">{day}</span>
+              ))}
+            </div>
+
+            <div className="calendar-grid">
+              {cells.map((day, index) => {
+                const isPayDay = day === safePayDay;
+                const isToday =
+                  day === today.getDate() &&
+                  calendarMonth === today.getMonth() &&
+                  calendarYear === today.getFullYear();
+                return (
+                  <div
+                    key={`${calendarYear}-${calendarMonth}-${index}`}
+                    className={`calendar-cell ${!day ? "empty" : ""} ${isPayDay ? "payday" : ""} ${isToday ? "today" : ""}`}
+                  >
+                    {day && <span className="calendar-day-number">{day}</span>}
+                    {isPayDay && <span className="calendar-day-dot" aria-hidden="true" />}
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="calendar-legend">
+              <span className="calendar-legend-item"><span className="calendar-legend-dot payday-dot" /> Dia do aporte</span>
+              <span className="calendar-legend-item"><span className="calendar-legend-dot today-dot" /> Hoje</span>
+            </div>
+          </div>
+
+          <div className="planner-upcoming">
+            <p className="planner-upcoming-title">Próximos aportes planejados</p>
+            <div className="planner-upcoming-list">
+              {upcomingMonths.map((item) => (
+                <div key={item.key} className="planner-upcoming-item">
+                  <div className="planner-upcoming-date">
+                    <span className="planner-upcoming-month">{item.short}</span>
+                    <span className="planner-upcoming-day">{item.day}</span>
+                  </div>
+                  <div className="planner-upcoming-info">
+                    <strong>{item.label}</strong>
+                    <span>Aporte sugerido: {formatCurrency(projection.suggestedMonthlyContribution)}</span>
+                  </div>
+                  <span className="planner-upcoming-badge">Planejado</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
         <div className="results-schedule">
           <div className="results-schedule-header">
             <div>
-              <h2 className="results-summary-title">Calendário de projeção</h2>
+              <h2 className="results-summary-title">Calendário de projeção anual</h2>
               <p className="results-schedule-subtitle">Evolução estimada ano a ano do seu plano.</p>
             </div>
           </div>
