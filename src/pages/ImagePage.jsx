@@ -21,7 +21,7 @@ function ImagePage({ onBack, onContinue }) {
 
         <div className="image-page-illustration">
           <img
-            src="/images/future.png"
+            src={`${import.meta.env.BASE_URL}images/future.png`}
             alt="Ilustração de planejamento financeiro"
           />
         </div>
