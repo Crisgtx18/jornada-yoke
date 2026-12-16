@@ -1,0 +1,98 @@
+
+import { useState } from "react";
+import "./Bienvenida.css";
+
+const dreams = [
+  {
+    id: 1,
+    icon: "♢",
+    title: "Meu Futuro Tranquilo",
+    description: "Para garantir sua aposentadoria.",
+  },
+  {
+    id: 2,
+    icon: "↗",
+    title: "Meu Dinheiro Crescendo",
+    description: "Para fazer seu dinheiro render mais.",
+  },
+  {
+    id: 3,
+    icon: "♡",
+    title: "Herança para Quem Você Ama",
+    description: "Para proteger o futuro da sua família.",
+  },
+];
+
+function Bienvenida({ onContinue }) {
+  const [selectedDream, setSelectedDream] = useState(null);
+
+  function handleContinue() {
+    if (!selectedDream) {
+      alert("Por favor, escolha seu maior sonho.");
+      return;
+    }
+
+    onContinue(selectedDream);
+  }
+
+  return (
+    <main className="welcome-container">
+      <section className="welcome-content">
+
+        <div className="brand">AJ1</div>
+
+        <h1>Meu Futuro Yoke</h1>
+
+        <p className="welcome-description">
+          Olá! Para começar, conte pra gente:
+          qual o seu maior sonho?
+        </p>
+
+        <div className="dream-list">
+          {dreams.map((dream) => (
+            <button
+              key={dream.id}
+              className={`dream-card ${
+                selectedDream === dream.title ? "selected" : ""
+              }`}
+              onClick={() => setSelectedDream(dream.title)}
+              type="button"
+              aria-pressed={selectedDream === dream.title}
+            >
+              <span className="dream-icon">
+                {dream.icon}
+              </span>
+
+              <strong>{dream.title}</strong>
+
+              <span className="dream-description">
+                {dream.description}
+              </span>
+            </button>
+          ))}
+        </div>
+
+        <button
+          className="continue-button"
+          onClick={handleContinue}
+          type="button"
+        >
+          Continuar
+        </button>
+
+        <div className="progress-indicator">
+          <div className="progress-dots">
+            <span className="active"></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <small>Passo 1 de 3</small>
+        </div>
+
+      </section>
+    </main>
+  );
+}
+
+export default Bienvenida;

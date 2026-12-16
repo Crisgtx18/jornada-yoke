@@ -1,0 +1,101 @@
+
+.image-page-container {
+  min-height: 100vh;
+  background: #f4f8f7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  font-family: Arial, sans-serif;
+  color: #102e2c;
+}
+
+.image-page-content {
+  width: 100%;
+  max-width: 420px;
+  min-height: 650px;
+  display: flex;
+  flex-direction: column;
+  padding: 15px 0;
+}
+
+.image-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 35px;
+}
+
+.image-page-header .back-button {
+  position: absolute;
+  left: 0;
+  background: none;
+  border: none;
+  font-size: 25px;
+  cursor: pointer;
+  color: #102e2c;
+}
+
+.image-page-illustration {
+  width: 100%;
+  height: 280px;
+  background: #d4f2ed;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.image-page-illustration img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-page-content h1 {
+  font-size: 24px;
+  line-height: 1.4;
+  margin-bottom: 14px;
+}
+
+.image-page-content p {
+  color: #647572;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.image-page-button {
+  width: 100%;
+  height: 50px;
+  background: #10b49c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: auto;
+}
+
+.image-page-button:hover {
+  background: #0d9885;
+}
+
+@media (max-width: 480px) {
+  .image-page-container {
+    padding: 20px;
+  }
+
+  .image-page-content {
+    min-height: calc(100vh - 40px);
+  }
+
+  .image-page-content h1 {
+    font-size: 22px;
+  }
+}

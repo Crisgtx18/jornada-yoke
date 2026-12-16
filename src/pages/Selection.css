@@ -1,0 +1,126 @@
+
+.selection-container {
+  min-height: 100vh;
+  background: #f4f8f7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  font-family: Arial, sans-serif;
+  color: #102e2c;
+}
+
+.selection-content {
+  width: 100%;
+  max-width: 420px;
+  min-height: 650px;
+  display: flex;
+  flex-direction: column;
+  padding: 15px 0;
+}
+
+.selection-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 35px;
+}
+
+.selection-header .back-button {
+  position: absolute;
+  left: 0;
+  background: none;
+  border: none;
+  font-size: 25px;
+  cursor: pointer;
+  color: #102e2c;
+}
+
+.selection-content .step-info {
+  margin-bottom: 28px;
+  font-size: 13px;
+}
+
+.selection-content .progress-bar {
+  width: 100%;
+  height: 6px;
+  background: #cce9e3;
+  border-radius: 10px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.selection-progress {
+  width: 66.66%;
+  height: 100%;
+  background: #10b49c;
+  border-radius: 10px;
+}
+
+.selection-content h1 {
+  font-size: 24px;
+  line-height: 1.4;
+  margin-bottom: 30px;
+}
+
+.selection-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.selection-group label {
+  font-size: 13px;
+  color: #253c39;
+}
+
+.selection-group select {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid #cfe2dd;
+  border-radius: 7px;
+  background: transparent;
+  color: #102e2c;
+  font-size: 14px;
+  outline: none;
+}
+
+.selection-group select:focus {
+  border-color: #10b49c;
+  box-shadow: 0 0 0 2px #d4f2ed;
+}
+
+.selection-continue-button {
+  width: 100%;
+  height: 50px;
+  background: #10b49c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: auto;
+}
+
+.selection-continue-button:hover {
+  background: #0d9885;
+}
+
+@media (max-width: 480px) {
+  .selection-container {
+    padding: 20px;
+  }
+
+  .selection-content {
+    min-height: calc(100vh - 40px);
+  }
+
+  .selection-content h1 {
+    font-size: 22px;
+  }
+}

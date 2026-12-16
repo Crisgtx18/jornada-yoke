@@ -1,0 +1,63 @@
+
+.surprise-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #10b49c, #087d75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+.surprise-content {
+  width: 100%;
+  max-width: 480px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  padding: 36px 24px;
+}
+
+.surprise-icon {
+  font-size: 56px;
+  margin-bottom: 16px;
+}
+
+.surprise-content h1 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.surprise-subtitle {
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1.5;
+}
+
+.surprise-dream {
+  margin: 24px 0;
+  padding: 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.surprise-content p {
+  line-height: 1.6;
+}
+
+.surprise-button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 24px;
+  border: none;
+  border-radius: 8px;
+  background: white;
+  color: #087d75;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+}
