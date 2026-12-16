@@ -1,158 +1,30 @@
-
-.form-container {
-  min-height: 100vh;
-  background: #f4f8f7;
-  display: flex;
-  justify-content: center;
+.form-dream-pill {
+  display: inline-flex;
   align-items: center;
-  padding: 24px;
-  font-family: Arial, sans-serif;
-  color: #102e2c;
+  gap: 6px;
+  padding: 8px 12px;
+  margin-bottom: 18px;
+  background: #f0faf7;
+  border: 1px solid #d6ebe6;
+  border-radius: 999px;
+  font-size: 13px;
+  color: #2f5f5a;
 }
 
-.form-content {
-  width: 100%;
-  max-width: 420px;
-  min-height: 650px;
-  display: flex;
-  flex-direction: column;
-  padding: 15px 0;
-}
-
-.form-header {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  font-size: 15px;
+.form-dream-label {
   font-weight: 600;
-  margin-bottom: 35px;
+  color: #1f4f4a;
 }
 
-.back-button {
-  position: absolute;
-  left: 0;
-  background: none;
-  border: none;
-  font-size: 25px;
-  cursor: pointer;
-  color: #102e2c;
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
 }
 
-.step-info {
-  margin-bottom: 28px;
-  font-size: 13px;
-}
-
-.progress-bar {
-  width: 100%;
-  height: 6px;
-  background: #cce9e3;
-  border-radius: 10px;
-  margin-top: 10px;
-  overflow: hidden;
-}
-
-.progress-fill {
-  width: 33.33%;
-  height: 100%;
-  background: #10b49c;
-  border-radius: 10px;
-}
-
-.form-content h1 {
-  font-size: 24px;
-  line-height: 1.4;
-  margin-bottom: 30px;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 24px;
-}
-
-.form-group label {
-  font-size: 13px;
-  line-height: 1.5;
-  color: #253c39;
-}
-
-.form-group input {
-  width: 100%;
-  height: 48px;
-  padding: 0 14px;
-  border: 1px solid #cfe2dd;
-  border-radius: 7px;
-  outline: none;
-  background: transparent;
-  font-size: 14px;
-  color: #102e2c;
-}
-
-.form-group input:focus {
-  border-color: #10b49c;
-  box-shadow: 0 0 0 2px #d4f2ed;
-}
-
-.form-group input::placeholder {
-  color: #aab8b4;
-}
-
-.currency-input {
-  display: flex;
-  align-items: center;
-  border: 1px solid #cfe2dd;
-  border-radius: 7px;
-  padding-left: 14px;
-}
-
-.currency-input:focus-within {
-  border-color: #10b49c;
-}
-
-.currency-input span {
-  font-size: 14px;
-  color: #82908d;
-}
-
-.currency-input input {
-  border: none;
-  box-shadow: none;
-}
-
-.currency-input input:focus {
-  box-shadow: none;
-}
-
-.form-continue-button {
-  width: 100%;
-  height: 50px;
-  background: #10b49c;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-  margin-top: auto;
-}
-
-.form-continue-button:hover {
-  background: #0d9885;
-}
-
-@media (max-width: 480px) {
-  .form-container {
-    padding: 20px;
-  }
-
-  .form-content {
-    min-height: calc(100vh - 40px);
-  }
-
-  .form-content h1 {
-    font-size: 22px;
+@media (max-width: 560px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
   }
 }

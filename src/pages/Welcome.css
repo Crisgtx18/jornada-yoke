@@ -1,149 +1,179 @@
+.welcome-card {
+  max-width: 680px;
+}
 
-.welcome-container {
-  min-height: 100vh;
-  background: #f4f8f7;
-  display: flex;
-  justify-content: center;
+.welcome-brand {
+  display: inline-flex;
   align-items: center;
-  padding: 24px;
-  font-family: Arial, sans-serif;
-  color: #102e2c;
+  gap: 10px;
+  margin-bottom: 22px;
 }
 
-.welcome-content {
-  width: 100%;
-  max-width: 420px;
-  text-align: center;
-}
-
-.brand {
-  font-size: 36px;
+.welcome-brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #14b89f, #0b8a78);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-weight: 800;
-  margin-bottom: 24px;
-  letter-spacing: 2px;
+  font-size: 20px;
+  box-shadow: 0 6px 14px rgba(14, 166, 143, 0.25);
 }
 
-.welcome-content h1 {
-  font-size: 27px;
-  margin-bottom: 12px;
+.welcome-brand-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a3f3c;
+  letter-spacing: 0.01em;
 }
 
-.welcome-description {
-  color: #647572;
-  font-size: 14px;
-  line-height: 1.6;
-  margin-bottom: 28px;
+.welcome-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0e8f7c;
+  margin-bottom: 10px;
 }
 
-.dream-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.welcome-title {
+  font-size: 34px;
+  margin-bottom: 10px;
+}
+
+.welcome-subtitle {
+  max-width: 560px;
+  margin-bottom: 26px;
+}
+
+.dream-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
 }
 
 .dream-card {
-  width: 100%;
-  min-height: 112px;
-  background: #ffffff;
-  border: 1px solid #e1e9e7;
-  border-radius: 12px;
-  padding: 15px;
+  position: relative;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  cursor: pointer;
-  transition: 0.2s ease;
-  color: #152e2c;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  min-height: 104px;
+  padding: 16px 16px;
+  text-align: left;
+  background: #fbfefd;
+  border: 1px solid #dbe8e5;
+  border-radius: 16px;
+  transition: all 180ms ease;
 }
 
 .dream-card:hover {
-  border-color: #10b49c;
+  border-color: #9fd7cb;
+  background: #ffffff;
   transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(16, 46, 44, 0.06);
 }
 
 .dream-card.selected {
-  border: 2px solid #10b49c;
-  background: #effbf8;
+  border-color: #31b39d;
+  background: #f1fbf8;
+  box-shadow: 0 0 0 3px rgba(14, 166, 143, 0.08);
 }
 
 .dream-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: #d4f2ed;
-  color: #10b49c;
-  display: flex;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 14px;
+  background: #ecf7f4;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 25px;
+  font-size: 22px;
 }
 
-.dream-card strong {
-  font-size: 14px;
+.dream-card.selected .dream-icon {
+  background: #dff3ee;
+}
+
+.dream-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 18px;
+}
+
+.dream-title {
+  font-size: 15px;
+  line-height: 1.35;
+  color: #173735;
 }
 
 .dream-description {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #68807d;
+}
+
+.dream-check {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #0ea68f;
+  color: #fff;
   font-size: 12px;
-  color: #82908d;
-}
-
-.continue-button {
-  width: 100%;
-  padding: 15px;
-  margin-top: 22px;
-  background: #10b49c;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.continue-button:hover {
-  background: #0d9885;
-}
-
-.progress-indicator {
-  margin-top: 22px;
-  display: flex;
-  flex-direction: column;
+  font-weight: 700;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 160ms ease;
 }
 
-.progress-dots {
-  display: flex;
-  align-items: center;
-  gap: 9px;
+.dream-check.visible {
+  opacity: 1;
+  transform: scale(1);
 }
 
-.progress-dots span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #d0d8d6;
+.welcome-error {
+  margin-top: 14px;
 }
 
-.progress-dots span.active {
-  width: 20px;
-  border-radius: 10px;
-  background: #10b49c;
+.welcome-note {
+  margin-top: 16px;
+  font-size: 12px;
+  color: #7a8e8b;
+  text-align: center;
 }
 
-.progress-indicator small {
-  color: #9aa6a3;
-  font-size: 11px;
+@media (max-width: 700px) {
+  .welcome-card {
+    max-width: 520px;
+  }
+
+  .dream-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-title {
+    font-size: 30px;
+  }
 }
 
 @media (max-width: 480px) {
-  .welcome-container {
-    padding: 20px;
+  .welcome-title {
+    font-size: 27px;
   }
 
-  .welcome-content h1 {
-    font-size: 24px;
+  .dream-card {
+    min-height: 96px;
+    padding: 14px;
   }
 }

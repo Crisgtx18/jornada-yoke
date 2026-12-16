@@ -3,98 +3,107 @@ import "./Welcome.css";
 
 const dreams = [
   {
-    id: 1,
-    icon: "♢",
-    title: "Meu Futuro Tranquilo",
-    description: "Para garantir sua aposentadoria.",
+    id: "retirement",
+    icon: "🌅",
+    title: "Aposentadoria tranquila",
+    description: "Viver com conforto e segurança no futuro.",
   },
   {
-    id: 2,
-    icon: "↗",
-    title: "Meu Dinheiro Crescendo",
-    description: "Para fazer seu dinheiro render mais.",
+    id: "wealth",
+    icon: "📈",
+    title: "Fazer meu dinheiro crescer",
+    description: "Construir patrimônio com consistência.",
   },
   {
-    id: 3,
-    icon: "♡",
-    title: "Herança para Quem Você Ama",
-    description: "Para proteger o futuro da sua família.",
+    id: "family",
+    icon: "💚",
+    title: "Proteger minha família",
+    description: "Deixar um legado para quem você ama.",
+  },
+  {
+    id: "travel",
+    icon: "✈️",
+    title: "Viajar pelo mundo",
+    description: "Realizar experiências inesquecíveis.",
+  },
+  {
+    id: "home",
+    icon: "🏡",
+    title: "Conquistar meu imóvel",
+    description: "Ter um lar do seu jeito.",
+  },
+  {
+    id: "freedom",
+    icon: "🕊️",
+    title: "Liberdade financeira",
+    description: "Ter mais escolhas no dia a dia.",
   },
 ];
 
-function Welcome({ onContinue }) {
-  const [selectedDream, setSelectedDream] = useState(null);
+function Welcome({ onContinue, selectedDream }) {
+  const [selected, setSelected] = useState(selectedDream || "");
   const [error, setError] = useState("");
 
   function handleContinue() {
-    if (!selectedDream) {
-      setError("Por favor, escolha seu maior sonho para continuar.");
+    if (!selected) {
+      setError("Escolha um sonho para continuar.");
       return;
     }
-
-    setError("");
-    onContinue(selectedDream);
+    onContinue(selected);
   }
 
   return (
-    <main className="welcome-container">
-      <section className="welcome-content">
-        <div className="brand">AJ1</div>
+    <main className="page-shell">
+      <section className="page-card welcome-card">
+        <div className="welcome-brand">
+          <span className="welcome-brand-mark">Y</span>
+          <span className="welcome-brand-name">Jornada Yoke</span>
+        </div>
 
-        <h1>Meu Futuro Yoke</h1>
-
-        <p className="welcome-description">
-          Olá! Para começar, conte pra gente: qual o seu maior sonho?
+        <p className="welcome-eyebrow">Planejamento financeiro pessoal</p>
+        <h1 className="page-title welcome-title">Qual é o seu maior sonho?</h1>
+        <p className="page-subtitle welcome-subtitle">
+          Escolha o objetivo que mais combina com você. Vamos criar um plano simples para tirar esse sonho do papel.
         </p>
 
-        <div className="dream-list">
-          {dreams.map((dream) => (
-            <button
-              key={dream.id}
-              className={`dream-card ${
-                selectedDream === dream.title ? "selected" : ""
-              }`}
-              onClick={() => {
-                setSelectedDream(dream.title);
-                setError("");
-              }}
-              type="button"
-              aria-pressed={selectedDream === dream.title}
-            >
-              <span className="dream-icon" aria-hidden="true">
-                {dream.icon}
-              </span>
-
-              <strong>{dream.title}</strong>
-
-              <span className="dream-description">{dream.description}</span>
-            </button>
-          ))}
+        <div className="dream-grid">
+          {dreams.map((dream) => {
+            const isSelected = selected === dream.title;
+            return (
+              <button
+                key={dream.id}
+                type="button"
+                className={`dream-card ${isSelected ? "selected" : ""}`}
+                onClick={() => {
+                  setSelected(dream.title);
+                  setError("");
+                }}
+                aria-pressed={isSelected}
+              >
+                <span className="dream-icon" aria-hidden="true">
+                  {dream.icon}
+                </span>
+                <span className="dream-text">
+                  <strong className="dream-title">{dream.title}</strong>
+                  <span className="dream-description">{dream.description}</span>
+                </span>
+                <span className={`dream-check ${isSelected ? "visible" : ""}`} aria-hidden="true">
+                  ✓
+                </span>
+              </button>
+            );
+          })}
         </div>
 
-        {error && (
-          <p className="error-message" role="alert">
-            {error}
-          </p>
-        )}
+        {error && <p className="field-error welcome-error" role="alert">{error}</p>}
 
-        <button
-          className="continue-button"
-          onClick={handleContinue}
-          type="button"
-        >
-          Continuar
-        </button>
-
-        <div className="progress-indicator">
-          <div className="progress-dots" aria-hidden="true">
-            <span className="active"></span>
-            <span></span>
-            <span></span>
-          </div>
-
-          <small>Passo 1 de 3</small>
+        <div className="actions">
+          <button type="button" className="btn-primary" onClick={handleContinue}>
+            Continuar
+          </button>
         </div>
+
+        <p className="welcome-note">Leva menos de 1 minuto.</p>
       </section>
     </main>
   );

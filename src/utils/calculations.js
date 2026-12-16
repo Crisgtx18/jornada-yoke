@@ -1,4 +1,4 @@
-export function calculatePlan({ age, contributionTime, desiredAmount, option }) {
+export function calculatePlan({ age, contributionTime, desiredAmount, option, riskProfile }) {
   const currentAge = Number(age) || 0;
   const pastYears = Number(contributionTime) || 0;
   const monthlyGoal = Number(desiredAmount) || 0;
@@ -13,26 +13,41 @@ export function calculatePlan({ age, contributionTime, desiredAmount, option }) 
   const targetYears = yearsMap[option] || 5;
   const targetAge = currentAge + targetYears;
 
-  // Estimated capital needed (sustainable withdrawal rule ~0.5% monthly / 6% yearly)
-  const targetCapital = monthlyGoal * 200;
+  // Withdrawal rate by risk profile (monthly). More conservative = needs more capital.
+  const profileConfig = {
+    Conservador: { monthlyRate: 0.005, withdrawalRate: 0.0045, label: "Conservador" },
+    Moderado: { monthlyRate: 0.0065, withdrawalRate: 0.005, label: "Moderado" },
+    Arrojado: { monthlyRate: 0.0085, withdrawalRate: 0.0055, label: "Arrojado" },
+  };
 
-  // Conservative estimated monthly rate (0.65%)
-  const monthlyRate = 0.0065;
-  const months = targetYears * 12;
+  const config = profileConfig[riskProfile] || profileConfig.Moderado;
+
+  // Estimated capital needed for sustainable monthly income
+  const targetCapital = config.withdrawalRate > 0 ? monthlyGoal / config.withdrawalRate : monthlyGoal * 200;
 
   // Required monthly contribution using future value of an annuity
-  const factor = (Math.pow(1 + monthlyRate, months) - 1) / monthlyRate;
-  const suggestedMonthlyContribution = factor > 0 ? targetCapital / factor : 0;
+  const monthlyRate = config.monthlyRate;
+  const months = targetYears * 12;
+  const factor = months > 0 ? (Math.pow(1 + monthlyRate, months) - 1) / monthlyRate : 0;
+  const suggestedMonthlyContribution = factor > 0 ? targetCapital / factor : targetCapital;
 
-  // Small bonus for previous contribution experience
+  // Small bonus for previous contribution experience (max 20%)
   const experienceBonus = pastYears > 0 ? Math.min(pastYears * 0.015, 0.2) : 0;
   const adjustedContribution = suggestedMonthlyContribution * (1 - experienceBonus);
+
+  // Total amount user will contribute over the period
+  const totalContributed = adjustedContribution * months;
+  const estimatedReturn = Math.max(targetCapital - totalContributed, 0);
 
   return {
     targetYears,
     targetAge,
     targetCapital,
     suggestedMonthlyContribution: adjustedContribution,
+    totalContributed,
+    estimatedReturn,
+    monthlyRate,
+    profileLabel: config.label,
   };
 }
 

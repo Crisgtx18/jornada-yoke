@@ -2,66 +2,132 @@ import { calculatePlan, formatCurrency } from "../utils/calculations";
 import "./Results.css";
 
 function Results({ data, onBack, onContinue }) {
-  const { dream, age, contributionTime, desiredAmount, option } = data;
-  const projection = calculatePlan(data);
+  const { dream, name, age, contributionTime, desiredAmount, option, riskProfile } = data;
+  const projection = calculatePlan({ age, contributionTime, desiredAmount, option, riskProfile });
+
+  const firstName = name ? name.trim().split(/\s+/)[0] : "";
+  const contributionRatio =
+    projection.targetCapital > 0
+      ? Math.min((projection.totalContributed / projection.targetCapital) * 100, 100)
+      : 0;
+  const returnRatio = Math.max(100 - contributionRatio, 0);
 
   return (
-    <main className="results-container">
-      <section className="results-content">
-        <header className="results-header">
-          <button
-            type="button"
-            className="back-button"
-            onClick={onBack}
-            aria-label="Voltar"
-          >
+    <main className="page-shell">
+      <section className="page-card results-card">
+        <header className="page-header">
+          <button type="button" className="back-button" onClick={onBack} aria-label="Voltar">
             ←
           </button>
-          <span>Resumo do seu plano</span>
+          <span className="page-header-title">Seu resultado</span>
         </header>
 
         <div className="step-info">
-          <span>Etapa 3 de 3</span>
+          <div className="step-row">
+            <span>Etapa 4 de 4</span>
+            <span className="step-percent">100%</span>
+          </div>
           <div className="progress-bar" role="progressbar" aria-valuenow={100} aria-valuemin={0} aria-valuemax={100}>
-            <div className="progress-fill results-progress"></div>
+            <div className="progress-fill" style={{ width: "100%" }}></div>
           </div>
         </div>
 
-        <h1>Confira seu planejamento!</h1>
-        <p className="results-description">
-          Com base nos seus dados, preparamos uma projeção para você alcançar seu objetivo aos{" "}
-          <strong>{projection.targetAge} anos</strong>.
+        <p className="results-eyebrow">Simulação personalizada</p>
+        <h1 className="page-title">
+          {firstName ? `${firstName}, este é o seu plano` : "Este é o seu plano"}
+        </h1>
+        <p className="page-subtitle">
+          Para receber <strong>{formatCurrency(desiredAmount)}/mês</strong> no futuro, veja uma estimativa com base no seu perfil{" "}
+          <strong>{projection.profileLabel.toLowerCase()}</strong>.
         </p>
 
-        <div className="summary-card highlight">
-          <p>Aporte mensal sugerido ({option})</p>
-          <strong>{formatCurrency(projection.suggestedMonthlyContribution)} / mês</strong>
+        <div className="results-highlight">
+          <div className="results-highlight-main">
+            <p className="results-highlight-label">Aporte mensal sugerido</p>
+            <p className="results-highlight-value">
+              {formatCurrency(projection.suggestedMonthlyContribution)}
+              <span className="results-highlight-period">/mês</span>
+            </p>
+          </div>
+          <p className="results-highlight-note">
+            Por {projection.targetYears} {projection.targetYears === 1 ? "ano" : "anos"} ({option.toLowerCase()}), até os{" "}
+            <strong>{projection.targetAge} anos</strong>.
+          </p>
         </div>
 
-        <div className="summary-card highlight">
-          <p>Patrimônio estimado para gerar {formatCurrency(desiredAmount)}/mês</p>
-          <strong>{formatCurrency(projection.targetCapital)}</strong>
+        <div className="results-stats">
+          <div className="stat-card">
+            <p className="stat-label">Patrimônio estimado</p>
+            <p className="stat-value">{formatCurrency(projection.targetCapital)}</p>
+            <p className="stat-hint">Para sustentar sua renda mensal</p>
+          </div>
+          <div className="stat-card">
+            <p className="stat-label">Total aportado</p>
+            <p className="stat-value">{formatCurrency(projection.totalContributed)}</p>
+            <p className="stat-hint">Ao longo do período</p>
+          </div>
+          <div className="stat-card">
+            <p className="stat-label">Rendimento estimado</p>
+            <p className="stat-value stat-value-positive">{formatCurrency(projection.estimatedReturn)}</p>
+            <p className="stat-hint">Diferença potencial gerada</p>
+          </div>
         </div>
 
-        <div className="summary-card">
-          <p>Sonho escolhido</p>
-          <strong>{dream}</strong>
+        <div className="results-breakdown">
+          <div className="results-breakdown-header">
+            <span>Composição estimada</span>
+            <span className="results-breakdown-total">{formatCurrency(projection.targetCapital)}</span>
+          </div>
+          <div className="results-bar" aria-label="Composição do patrimônio">
+            <div className="results-bar-contributed" style={{ width: `${contributionRatio}%` }} />
+            <div className="results-bar-return" style={{ width: `${returnRatio}%` }} />
+          </div>
+          <div className="results-legend">
+            <span className="legend-item">
+              <span className="legend-dot legend-dot-contributed" /> Seus aportes
+            </span>
+            <span className="legend-item">
+              <span className="legend-dot legend-dot-return" /> Rendimentos
+            </span>
+          </div>
         </div>
 
-        <div className="summary-card">
-          <p>Idade atual e tempo de contribuição</p>
-          <strong>
-            {age} anos · {contributionTime} {Number(contributionTime) === 1 ? "ano" : "anos"} de contribuição
-          </strong>
+        <div className="results-summary">
+          <h2 className="results-summary-title">Resumo do seu plano</h2>
+          <div className="summary-row">
+            <span>Sonho</span>
+            <strong>{dream || "—"}</strong>
+          </div>
+          <div className="summary-row">
+            <span>Idade / contribuição</span>
+            <strong>{age} anos · {contributionTime} {Number(contributionTime) === 1 ? "ano" : "anos"}</strong>
+          </div>
+          <div className="summary-row">
+            <span>Renda desejada</span>
+            <strong>{formatCurrency(desiredAmount)}/mês</strong>
+          </div>
+          <div className="summary-row">
+            <span>Prazo</span>
+            <strong>{option}</strong>
+          </div>
+          <div className="summary-row">
+            <span>Perfil</span>
+            <strong>{riskProfile}</strong>
+          </div>
         </div>
 
-        <button
-          type="button"
-          className="results-continue"
-          onClick={onContinue}
-        >
-          Ver minha surpresa
-        </button>
+        <p className="results-disclaimer">
+          *Simulação ilustrativa, sem garantia de rentabilidade. Os valores são estimativas para fins de planejamento.
+        </p>
+
+        <div className="actions">
+          <button type="button" className="btn-primary" onClick={onContinue}>
+            Concluir meu plano
+          </button>
+          <button type="button" className="btn-secondary" onClick={onBack}>
+            Ajustar respostas
+          </button>
+        </div>
       </section>
     </main>
   );

@@ -1,63 +1,174 @@
-
-.surprise-container {
-  min-height: 100vh;
-  background: linear-gradient(135deg, #10b49c, #087d75);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 24px;
-  font-family: Arial, sans-serif;
-  color: white;
+.surprise-shell {
+  background:
+    radial-gradient(900px 500px at 10% -10%, #d8f1ea 0%, transparent 70%),
+    radial-gradient(700px 400px at 100% 0%, #eaf6f2 0%, transparent 70%),
+    #f3faf8;
 }
 
-.surprise-content {
-  width: 100%;
-  max-width: 480px;
+.surprise-card {
+  position: relative;
+  overflow: hidden;
   text-align: center;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 20px;
-  padding: 36px 24px;
+  padding-top: 34px;
+}
+
+.surprise-confetti {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 120px;
+  pointer-events: none;
+}
+
+.surprise-confetti span {
+  position: absolute;
+  top: 12px;
+  width: 10px;
+  height: 18px;
+  border-radius: 3px;
+  opacity: 0.75;
+  animation: confettiFall 2.8s ease-in-out infinite;
+}
+
+.surprise-confetti span:nth-child(1) { left: 10%; background: #0ea68f; animation-delay: 0s; }
+.surprise-confetti span:nth-child(2) { left: 25%; background: #f2c94c; animation-delay: 0.2s; }
+.surprise-confetti span:nth-child(3) { left: 40%; background: #7fd7c8; animation-delay: 0.5s; }
+.surprise-confetti span:nth-child(4) { left: 58%; background: #f2998f; animation-delay: 0.1s; }
+.surprise-confetti span:nth-child(5) { left: 74%; background: #0ea68f; animation-delay: 0.35s; }
+.surprise-confetti span:nth-child(6) { left: 88%; background: #f2c94c; animation-delay: 0.6s; }
+
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.8; }
+  100% { transform: translateY(90px) rotate(140deg); opacity: 0; }
+}
+
+.surprise-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  background: #eaf8f5;
+  border: 1px solid #cfe8e2;
+  color: #147a6c;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 14px;
 }
 
 .surprise-icon {
-  font-size: 56px;
-  margin-bottom: 16px;
+  font-size: 54px;
+  line-height: 1;
+  margin-bottom: 14px;
 }
 
-.surprise-content h1 {
-  font-size: 32px;
-  margin-bottom: 12px;
+.surprise-title {
+  margin-bottom: 10px;
 }
 
 .surprise-subtitle {
-  font-size: 18px;
-  font-weight: bold;
-  line-height: 1.5;
+  max-width: 440px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
-.surprise-dream {
-  margin: 24px 0;
+.surprise-goal {
+  padding: 18px;
+  background: linear-gradient(180deg, #f2fbf9 0%, #eef8f6 100%);
+  border: 1px solid #d8eae6;
+  border-radius: 16px;
+  margin-bottom: 14px;
+}
+
+.surprise-goal-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #5f7d79;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+
+.surprise-goal-value {
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 800;
+  color: #17403c;
+}
+
+.surprise-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.surprise-metric {
   padding: 16px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.16);
+  background: #fbfefd;
+  border: 1px solid #e3ecea;
+  border-radius: 14px;
+  text-align: left;
+}
+
+.surprise-metric-label {
+  font-size: 12px;
+  color: #68807d;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.surprise-metric-value {
   font-size: 20px;
-  font-weight: bold;
+  font-weight: 800;
+  color: #163b38;
 }
 
-.surprise-content p {
-  line-height: 1.6;
+.surprise-next {
+  text-align: left;
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #e3ecea;
+  border-radius: 16px;
 }
 
-.surprise-button {
-  width: 100%;
-  padding: 15px;
-  margin-top: 24px;
-  border: none;
-  border-radius: 8px;
-  background: white;
-  color: #087d75;
-  font-weight: bold;
-  font-size: 16px;
-  cursor: pointer;
+.surprise-next-title {
+  font-size: 15px;
+  color: #183a37;
+  margin-bottom: 12px;
+}
+
+.surprise-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.surprise-list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #567270;
+}
+
+.surprise-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #0ea68f;
+}
+
+@media (max-width: 560px) {
+  .surprise-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .surprise-goal-value {
+    font-size: 20px;
+  }
 }
